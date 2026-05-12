@@ -1,0 +1,173 @@
+/* ── ОФОРМЛЕНИЕ ЗАКАЗА ── */
+
+.checkout-section {
+    display: grid;
+    grid-template-columns: 1fr 360px;
+    gap: 60px;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: var(--main-header-margin) 48px;
+    align-items: start;
+}
+
+.checkout-title {
+    font-size: 28px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: var(--main-margin);
+}
+
+.checkout-divider { border: none; border-top: var(--secondary-border); }
+
+/* ── ФОРМА ── */
+.checkout-form-wrap { display: flex; flex-direction: column; gap: var(--secondary-margin); }
+.checkout-block     { display: flex; flex-direction: column; gap: var(--main-margin); }
+
+.block-title {
+    display: flex; align-items: baseline; gap: var(--main-margin);
+    font-size: 16px; font-weight: bold; letter-spacing: 3px; text-transform: uppercase;
+}
+.block-num { font-size: 12px; color: var(--secondary-font-color); letter-spacing: 2px; }
+
+.checkout-form,
+.address-form { display: flex; flex-direction: column; gap: var(--main-margin); }
+
+.address-form {
+    margin-top: var(--main-gap);
+    padding-top: var(--main-margin);
+    border-top: var(--secondary-border);
+}
+
+.form-row   { display: grid; grid-template-columns: 1fr 1fr; gap: var(--secondary-margin); }
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+.form-label { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--secondary-font-color); }
+
+.form-input {
+    font-family: 'Courier New Custom', Courier, monospace;
+    font-size: 14px; letter-spacing: 1px;
+    padding: 11px 14px; border: var(--main-border);
+    background: transparent; color: var(--main-font-color);
+    outline: none; width: 100%;
+    transition: border-color var(--transition);
+}
+.form-input:focus       { border-color: var(--secondary-font-color); }
+.form-input::placeholder{ color: var(--akcent-color); }
+.form-input.input-error { border-color: #8b0000; background: #fff5f5; }
+
+.form-textarea {
+    font-family: 'Courier New Custom', Courier, monospace;
+    font-size: 14px; letter-spacing: 1px;
+    padding: 11px 14px; border: var(--main-border);
+    background: transparent; color: var(--main-font-color);
+    outline: none; width: 100%; resize: vertical;
+    transition: border-color var(--transition);
+}
+.form-textarea:focus       { border-color: var(--secondary-font-color); }
+.form-textarea::placeholder{ color: var(--akcent-color); }
+
+/* ── ДОСТАВКА ── */
+.delivery-options { display: flex; flex-direction: column; gap: var(--main-gap); }
+.delivery-option  { cursor: pointer; }
+.delivery-option input[type="radio"] { display: none; }
+
+.delivery-box {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 14px 16px; border: var(--main-border);
+    transition: background var(--transition), border-color var(--transition);
+}
+.delivery-option input:checked + .delivery-box { background: #f5f5f5; border-color: var(--main-font-color); }
+.delivery-option:hover .delivery-box            { background: #f9f9f9; }
+
+.delivery-name  { font-size: 14px; font-weight: bold; letter-spacing: 1px; }
+.delivery-desc  { font-size: 12px; color: var(--secondary-font-color); margin-top: 3px; letter-spacing: 0.5px; }
+.delivery-price { font-size: 14px; font-weight: bold; letter-spacing: 1px; white-space: nowrap; }
+.delivery-free  { color: #2d6a2d; }
+
+/* ── ОПЛАТА ── */
+.payment-options { display: flex; flex-direction: column; gap: var(--main-gap); }
+.payment-option  { cursor: pointer; }
+.payment-option input[type="radio"] { display: none; }
+
+.payment-box {
+    display: flex; align-items: center; gap: var(--main-margin);
+    padding: 14px 16px; border: var(--main-border);
+    font-size: 14px; letter-spacing: 1px;
+    transition: background var(--transition), border-color var(--transition);
+}
+.payment-option input:checked + .payment-box { background: #f5f5f5; border-color: var(--main-font-color); }
+.payment-option:hover .payment-box            { background: #f9f9f9; }
+
+/* ── ПРАВАЯ КОЛОНКА ── */
+.checkout-summary {
+    display: flex; flex-direction: column; gap: var(--main-margin);
+    border: var(--main-border); padding: var(--secondary-margin);
+    position: sticky; top: var(--main-margin);
+}
+
+.summary-title { font-size: 16px; font-weight: bold; letter-spacing: 4px; text-transform: uppercase; margin-bottom: var(--main-gap); }
+.summary-items { display: flex; flex-direction: column; gap: var(--main-margin); }
+
+.summary-item       { display: flex; align-items: center; gap: var(--main-gap); }
+.summary-item-img   { width: 52px; height: 60px; background: #e8e8e4; border: var(--secondary-border); flex-shrink: 0; }
+.summary-item-info  { flex: 1; }
+.summary-item-name  { font-size: 13px; font-weight: bold; letter-spacing: 1px; }
+.summary-item-meta  { font-size: 11px; color: var(--secondary-font-color); margin-top: 3px; letter-spacing: 0.5px; }
+.summary-item-price { font-size: 13px; letter-spacing: 1px; white-space: nowrap; }
+
+.summary-rows { display: flex; flex-direction: column; gap: var(--main-gap); }
+.summary-row  { display: flex; justify-content: space-between; font-size: 13px; letter-spacing: 1px; }
+.summary-total{ font-size: 16px; font-weight: bold; letter-spacing: 2px; }
+
+.btn-order {
+    font-family: 'Courier New Custom', Courier, monospace;
+    font-size: 13px; letter-spacing: 4px; text-transform: uppercase;
+    padding: 16px; background: var(--main-font-color); color: var(--main-bg);
+    border: none; cursor: pointer; width: 100%;
+    transition: background var(--transition), transform 0.15s;
+}
+.btn-order:hover { background: var(--secondary-font-color); transform: translateY(-1px); }
+
+.order-agreement { font-size: 11px; letter-spacing: 0.5px; color: var(--secondary-font-color); text-align: center; line-height: 1.5; }
+.order-agreement a{ color: var(--main-font-color); text-decoration: underline; }
+
+/* ── ПОПАП УСПЕХ ── */
+.order-success {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.5); z-index: 999;
+    align-items: center; justify-content: center;
+}
+.order-success.active { display: flex; }
+
+.order-success-box {
+    background: var(--main-bg); border: var(--main-border);
+    padding: 60px var(--main-header-margin);
+    max-width: 440px; width: 90%;
+    display: flex; flex-direction: column; align-items: center;
+    gap: var(--main-margin); text-align: center;
+}
+
+.success-title { font-size: 22px; font-weight: bold; letter-spacing: 4px; text-transform: uppercase; }
+.success-text  { font-size: 14px; letter-spacing: 1px; color: var(--secondary-font-color); line-height: 1.7; }
+
+.btn-success {
+    font-family: 'Courier New Custom', Courier, monospace;
+    font-size: 12px; letter-spacing: 3px; text-transform: uppercase;
+    padding: 12px 28px; border: var(--main-border);
+    color: var(--main-font-color); text-decoration: none; margin-top: var(--main-gap);
+    transition: background var(--transition), color var(--transition);
+}
+.btn-success:hover { background: var(--main-font-color); color: var(--main-bg); }
+
+/* ── МОБИЛЬНЫЕ ── */
+@media (max-width: 860px) {
+    .checkout-section { grid-template-columns: 1fr; gap: var(--secondary-margin); padding: var(--main-margin); }
+    .checkout-summary { order: -1; position: static; }
+    .form-row         { grid-template-columns: 1fr; gap: var(--main-margin); }
+}
+
+@media (max-width: 480px) {
+    .checkout-title { font-size: 20px; }
+    .delivery-box   { flex-direction: column; align-items: flex-start; gap: 6px; }
+    .delivery-price { align-self: flex-end; }
+}

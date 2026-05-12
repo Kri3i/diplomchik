@@ -1,0 +1,59 @@
+/* ── ЛОГИН ── */
+
+.main { flex: 1; }
+
+.auth-section {
+    height: 100vh;
+    display: flex; flex-direction: column;
+    gap: var(--secondary-margin);
+}
+
+.auth-header { display: flex; flex-direction: column; gap: var(--main-gap); justify-content: center; align-items: center; }
+.auth-title   { font-size: 32px; font-weight: 700; letter-spacing: 0.04em; }
+.auth-subtitle{ font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--secondary-font-color); }
+
+.auth-container { display: flex; justify-content: center; }
+
+.auth-form { width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: var(--form-gap); }
+
+.auth-field { display: flex; flex-direction: column; gap: 8px; }
+.auth-field label { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--secondary-font-color); }
+.auth-field input {
+    font-family: 'Courier New Custom', Courier, monospace;
+    font-size: 13px; padding: 12px 14px;
+    border: var(--main-border); background: transparent;
+    color: var(--main-font-color);
+    transition: background var(--transition);
+}
+.auth-field input:focus { outline: none; background: var(--akcent-color); }
+
+.auth-row {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--secondary-font-color);
+}
+
+.auth-remember { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.auth-remember input {
+    width: 14px; height: 14px; border: var(--main-border);
+    appearance: none; background: transparent; position: relative; cursor: pointer;
+}
+.auth-remember input:checked::after { content: ''; position: absolute; inset: 3px; background: var(--main-font-color); }
+
+.auth-forgot { text-decoration: none; color: var(--main-font-color); border-bottom: 1px solid var(--main-font-color); }
+.auth-forgot:hover { opacity: 0.7; }
+
+.auth-submit {
+    font-family: 'Courier New Custom', Courier, monospace;
+    font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase;
+    padding: 14px 20px; background: var(--main-font-color); color: var(--main-bg);
+    border: none; cursor: pointer;
+    transition: opacity var(--transition);
+}
+.auth-submit:hover { opacity: 0.8; }
+
+.auth-footer-text { font-size: 12px; text-align: center; letter-spacing: 0.1em; color: var(--secondary-font-color); }
+.auth-footer-text a { text-decoration: none; color: var(--main-font-color); border-bottom: 1px solid var(--main-font-color); }
+.auth-footer-text a:hover { opacity: 0.7; }
+
+.auth-error { font-size: 13px; color: #8b0000; letter-spacing: 0.5px; }

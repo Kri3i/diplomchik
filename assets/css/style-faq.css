@@ -1,0 +1,205 @@
+/* ── FAQ ── */
+
+.main { flex: 1; }
+
+.faq-section {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    min-height: calc(100vh - 100px);
+    max-width: 1920px;
+    margin: 0 auto;
+    padding: 0 48px var(--main-header-margin);
+    gap: 60px;
+    align-items: start;
+    height: var(--hero-height);
+    scroll-snap-align: start;
+}
+
+/* ── САЙДБАР ── */
+.faq-sidebar {
+    position: sticky;
+    top: var(--main-margin);
+    padding-top: var(--main-header-margin);
+    display: flex;
+    flex-direction: column;
+    gap: var(--main-margin);
+}
+
+.faq-search {
+    font-family: 'Courier New Custom', Courier, monospace;
+    font-size: 16px;
+    letter-spacing: 1px;
+    padding: 9px 12px;
+    border: var(--main-border);
+    background: transparent;
+    color: var(--main-font-color);
+    outline: none;
+    width: 100%;
+    transition: border-color var(--transition);
+}
+.faq-search:focus       { border-color: var(--secondary-font-color); }
+.faq-search::placeholder{ color: var(--akcent-color); }
+
+.faq-nav { display: flex; flex-direction: column; }
+
+.faq-nav-item {
+    font-family: 'Courier New Custom', Courier, monospace;
+    font-size: 16px;
+    letter-spacing: 0.5px;
+    padding: 12px 0;
+    border-bottom: var(--secondary-border);
+    text-decoration: none;
+    color: var(--secondary-font-color);
+    transition: color var(--transition), padding-left var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.faq-nav-item::after    { content: '▶'; font-size: 9px; color: var(--akcent-color); transition: color var(--transition); }
+.faq-nav-item:hover     { color: var(--main-font-color); padding-left: 4px; }
+.faq-nav-item.active    { color: var(--main-font-color); font-weight: bold; }
+.faq-nav-item.active::after { color: var(--main-font-color); }
+
+.faq-nav-divider { border: none; border-top: var(--main-border); margin: var(--main-gap) 0; }
+
+/* ── КОНТЕНТ ── */
+.faq-content { padding-top: var(--main-header-margin); }
+
+.faq-panel        { display: none; }
+.faq-panel.active { display: block; }
+
+.faq-title {
+    font-size: 32px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: var(--main-margin);
+}
+
+.faq-lead {
+    font-size: 18px;
+    color: var(--secondary-font-color);
+    letter-spacing: 0.5px;
+    line-height: 1.7;
+    margin-bottom: var(--secondary-margin);
+    max-width: 620px;
+    border-left: 2px solid var(--main-font-color);
+    padding-left: var(--main-margin);
+}
+
+/* ── АККОРДЕОН ── */
+.faq-items { display: flex; flex-direction: column; }
+
+.faq-item { border-bottom: var(--secondary-border); }
+.faq-item:first-child { border-top: var(--secondary-border); }
+
+.faq-q {
+    font-family: 'Courier New Custom', Courier, monospace;
+    font-size: 18px;
+    letter-spacing: 1px;
+    width: 100%;
+    background: none;
+    border: none;
+    padding: var(--main-margin) 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    color: var(--main-font-color);
+    text-align: left;
+    gap: var(--main-margin);
+    transition: color var(--transition);
+}
+.faq-q:hover { color: var(--secondary-font-color); }
+
+.faq-arrow {
+    font-size: 10px;
+    color: var(--akcent-color);
+    flex-shrink: 0;
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.faq-item.open .faq-arrow {
+    transform: rotate(90deg);
+    color: var(--main-font-color);
+}
+
+.faq-a {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease, padding 0.3s ease;
+}
+
+.faq-item.open .faq-a {
+    max-height: 400px;
+    padding-bottom: var(--main-margin);
+}
+
+.faq-a p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--secondary-font-color);
+    letter-spacing: 0.5px;
+}
+
+.faq-a strong { color: var(--main-font-color); }
+
+/* ── КАРТОЧКИ КОНТАКТОВ ── */
+.faq-contacts-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--main-margin);
+}
+
+.faq-contact-card {
+    border: var(--main-border);
+    padding: var(--main-margin);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.faq-contact-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--secondary-font-color);
+}
+
+.faq-contact-val {
+    font-size: 15px;
+    letter-spacing: 1px;
+    color: var(--main-font-color);
+    text-decoration: none;
+    line-height: 1.5;
+}
+a.faq-contact-val:hover { text-decoration: underline; }
+
+/* ── МОБИЛЬНЫЕ ── */
+@media (max-width: 760px) {
+    .faq-section {
+        grid-template-columns: 1fr;
+        gap: var(--main-margin);
+        padding: 0 var(--main-margin) var(--main-header-margin);
+    }
+    .faq-sidebar {
+        position: static;
+        padding-top: var(--main-margin);
+    }
+    .faq-nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 4px;
+    }
+    .faq-nav-item {
+        font-size: 12px;
+        padding: 7px 10px;
+        border: var(--main-border);
+        border-bottom: var(--main-border);
+    }
+    .faq-nav-item::after { display: none; }
+    .faq-nav-item.active { background: var(--main-font-color); color: var(--main-bg); }
+    .faq-nav-divider { display: none; }
+    .faq-title { font-size: 22px; letter-spacing: 3px; }
+    .faq-contacts-grid { grid-template-columns: 1fr; }
+}

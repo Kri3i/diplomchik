@@ -1,0 +1,245 @@
+/* ── ПРОФИЛЬ ── */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+    --main-bg:              #FFFFFF;
+    --akcent-color:         #CCCCCC;
+    --main-font-color:      #000000;
+    --secondary-font-color: #4D4D4D;
+    --main-border:          1px solid #000000;
+    --secondary-border:     0.5px solid #000000;
+    --main-margin:          20px;
+    --secondary-margin:     30px;
+    --main-header-margin:   40px;
+    --main-gap:             10px;
+    --transition:           0.18s ease;
+    --sidebar-width:        200px;
+}
+
+html, body {
+    height: 100%;
+    font-family: 'Courier New Custom', Courier, monospace;
+    background: var(--main-bg);
+    color: var(--main-font-color);
+}
+
+.main { min-height: 100vh; }
+
+.profile-section {
+    display: grid;
+    grid-template-columns: var(--sidebar-width) 1fr;
+    min-height: 100vh;
+    border-top: var(--main-border);
+}
+
+/* ── САЙДБАР ── */
+.profile-sidebar {
+    border-right: var(--main-border);
+    display: flex; flex-direction: column;
+    position: sticky; top: 0; height: 100vh;
+}
+
+.sidebar-link {
+    font-family: 'Courier New Custom', Courier, monospace;
+    font-size: 14px; letter-spacing: 1px;
+    padding: 18px var(--main-margin);
+    background: none; border: none; border-bottom: var(--secondary-border);
+    cursor: pointer; color: var(--secondary-font-color);
+    text-align: left; width: 100%;
+    transition: background var(--transition), color var(--transition);
+}
+.sidebar-link:hover         { background: #f5f5f5; color: var(--main-font-color); }
+.sidebar-link.active        { background: #f0f0f0; color: var(--main-font-color); font-weight: bold; }
+
+.sidebar-logout {
+    font-family: 'Courier New Custom', Courier, monospace;
+    font-size: 14px; letter-spacing: 1px;
+    padding: 18px var(--main-margin);
+    background: none; border: none; border-top: var(--main-border);
+    cursor: pointer; color: var(--secondary-font-color);
+    text-align: left; width: 100%; margin-top: auto;
+    transition: background var(--transition), color var(--transition);
+}
+.sidebar-logout:hover { background: #f5f5f5; color: var(--main-font-color); }
+
+/* ── КОНТЕНТ ── */
+.profile-content { padding: var(--main-header-margin); }
+
+.tab-panel        { display: none; }
+.tab-panel.active { display: block; }
+
+/* ── ФОРМА ── */
+.profile-form { display: flex; flex-direction: column; gap: var(--secondary-margin); max-width: 680px; }
+
+.form-row   { display: grid; grid-template-columns: 1fr 1fr; gap: var(--main-header-margin); }
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+.form-label { font-size: 13px; letter-spacing: 1px; color: var(--main-font-color); }
+
+.form-input {
+    font-family: 'Courier New Custom', Courier, monospace;
+    font-size: 14px; letter-spacing: 1px;
+    padding: 10px 12px; border: var(--main-border);
+    background: transparent; color: var(--main-font-color);
+    outline: none; width: 100%;
+    transition: border-color var(--transition);
+}
+.form-input:focus       { border-color: var(--secondary-font-color); }
+.form-input::placeholder{ color: var(--akcent-color); }
+
+.input-wrap            { position: relative; }
+.input-wrap .form-input{ padding-right: 40px; }
+
+.input-toggle {
+    position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+    background: none; border: none; cursor: pointer;
+    color: var(--akcent-color); padding: 0;
+    display: flex; align-items: center;
+    transition: color var(--transition);
+}
+.input-toggle:hover, .input-toggle.active { color: var(--main-font-color); }
+
+.form-divider      { border: none; border-top: var(--secondary-border); }
+.form-section-title{ font-size: 14px; font-weight: bold; letter-spacing: 2px; text-transform: uppercase; margin-bottom: calc(-1 * var(--main-gap)); }
+
+.btn-save {
+    font-family: 'Courier New Custom', Courier, monospace;
+    font-size: 13px; letter-spacing: 3px; text-transform: uppercase;
+    padding: 12px 28px; background: var(--main-font-color); color: var(--main-bg);
+    border: var(--main-border); cursor: pointer; align-self: flex-start;
+    transition: background var(--transition);
+}
+.btn-save:hover { background: var(--secondary-font-color); }
+
+/* ── ЗАКАЗЫ ── */
+.orders-list  { display: flex; flex-direction: column; gap: var(--secondary-margin); max-width: 720px; }
+.order-card   { border: var(--main-border); padding: var(--secondary-margin); display: flex; flex-direction: column; gap: var(--main-margin); }
+.order-header { display: flex; justify-content: space-between; align-items: flex-start; }
+.order-num    { font-size: 14px; font-weight: bold; letter-spacing: 2px; display: block; }
+.order-date   { font-size: 12px; color: var(--secondary-font-color); letter-spacing: 1px; margin-top: 4px; display: block; }
+.order-status { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; padding: 4px 10px; border: var(--main-border); white-space: nowrap; }
+.status-done    { border-color: #2d6a2d; color: #2d6a2d; }
+.status-process { border-color: #7a5c00; color: #7a5c00; }
+
+.order-items { display: flex; flex-direction: column; gap: var(--main-gap); }
+.order-item  { display: flex; align-items: center; gap: var(--main-margin); padding-bottom: var(--main-gap); border-bottom: var(--secondary-border); }
+.order-item:last-child { border-bottom: none; padding-bottom: 0; }
+.order-item-img  { width: 56px; height: 64px; background: #e8e8e4; border: var(--secondary-border); flex-shrink: 0; }
+.order-item-info { flex: 1; }
+.order-item-name { font-size: 13px; font-weight: bold; letter-spacing: 1px; }
+.order-item-meta { font-size: 12px; color: var(--secondary-font-color); margin-top: 3px; }
+.order-item-price{ font-size: 13px; letter-spacing: 1px; white-space: nowrap; }
+
+.order-footer { display: flex; justify-content: space-between; align-items: center; padding-top: var(--main-gap); border-top: var(--secondary-border); }
+.order-total  { font-size: 14px; font-weight: bold; letter-spacing: 2px; }
+
+.btn-reorder {
+    font-family: 'Courier New Custom', Courier, monospace;
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    padding: 7px 14px; border: var(--main-border);
+    background: transparent; cursor: pointer; color: var(--main-font-color);
+    transition: background var(--transition), color var(--transition);
+}
+.btn-reorder:hover { background: var(--main-font-color); color: var(--main-bg); }
+
+/* ── ОПЛАТА ── */
+.payment-list { display: flex; flex-direction: column; gap: var(--main-margin); max-width: 520px; }
+.payment-card { display: flex; align-items: center; gap: var(--main-margin); padding: var(--main-margin); border: var(--main-border); }
+.payment-icon { color: var(--secondary-font-color); flex-shrink: 0; }
+.payment-info { flex: 1; }
+.payment-name { font-size: 14px; font-weight: bold; letter-spacing: 1px; }
+.payment-exp  { font-size: 12px; color: var(--secondary-font-color); margin-top: 3px; }
+.payment-badge{ font-size: 10px; letter-spacing: 2px; text-transform: uppercase; padding: 3px 8px; border: var(--secondary-border); color: var(--secondary-font-color); }
+
+.payment-remove {
+    font-family: 'Courier New Custom', Courier, monospace;
+    font-size: 11px; letter-spacing: 1px; text-transform: uppercase;
+    background: none; border: none; cursor: pointer;
+    color: var(--secondary-font-color); text-decoration: underline;
+    transition: color var(--transition);
+}
+.payment-remove:hover { color: #8b0000; }
+
+.btn-add-payment {
+    font-family: 'Courier New Custom', Courier, monospace;
+    font-size: 13px; letter-spacing: 2px;
+    padding: 12px var(--main-margin);
+    border: var(--secondary-border); border-style: dashed;
+    background: transparent; cursor: pointer; color: var(--secondary-font-color); text-align: left;
+    transition: border-color var(--transition), color var(--transition);
+}
+.btn-add-payment:hover { border-color: var(--main-font-color); color: var(--main-font-color); }
+
+/* ── АДРЕСА ── */
+.address-list { display: flex; flex-direction: column; gap: var(--main-margin); max-width: 520px; }
+.address-card { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--main-margin); padding: var(--main-margin); border: var(--main-border); }
+.address-name { font-size: 13px; font-weight: bold; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 6px; }
+.address-text { font-size: 13px; color: var(--secondary-font-color); letter-spacing: 0.5px; line-height: 1.6; }
+.address-actions { display: flex; flex-direction: column; gap: 6px; flex-shrink: 0; }
+
+.btn-edit, .btn-remove-addr {
+    font-family: 'Courier New Custom', Courier, monospace;
+    font-size: 11px; letter-spacing: 1px; text-transform: uppercase;
+    background: none; border: none; cursor: pointer; text-decoration: underline;
+    transition: color var(--transition);
+}
+.btn-edit            { color: var(--secondary-font-color); }
+.btn-edit:hover      { color: var(--main-font-color); }
+.btn-remove-addr     { color: var(--secondary-font-color); }
+.btn-remove-addr:hover { color: #8b0000; }
+
+.btn-add-address {
+    font-family: 'Courier New Custom', Courier, monospace;
+    font-size: 13px; letter-spacing: 2px;
+    padding: 12px var(--main-margin);
+    border: var(--secondary-border); border-style: dashed;
+    background: transparent; cursor: pointer; color: var(--secondary-font-color); text-align: left;
+    transition: border-color var(--transition), color var(--transition);
+}
+.btn-add-address:hover { border-color: var(--main-font-color); color: var(--main-font-color); }
+
+/* ── ИЗБРАННОЕ ── */
+.favorites-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--secondary-margin); max-width: 720px; }
+
+.fav-card { display: flex; flex-direction: column; gap: var(--main-gap); position: relative; transition: opacity 0.28s ease, transform 0.28s ease; }
+.fav-img  { aspect-ratio: 3 / 3.5; background: #e8e8e4; border: var(--secondary-border); }
+
+.fav-remove {
+    position: absolute; top: 8px; right: 8px;
+    width: 28px; height: 28px;
+    background: var(--main-bg); border: var(--secondary-border);
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    color: var(--main-font-color);
+    transition: background var(--transition), color var(--transition);
+}
+.fav-remove:hover { background: var(--main-font-color); color: var(--main-bg); }
+
+.fav-info  { display: flex; justify-content: space-between; align-items: baseline; gap: var(--main-gap); }
+.fav-name  { font-size: 13px; font-weight: bold; letter-spacing: 1px; }
+.fav-price { font-size: 13px; color: var(--secondary-font-color); white-space: nowrap; }
+
+.btn-fav-cart {
+    font-family: 'Courier New Custom', Courier, monospace;
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    padding: 8px; border: var(--main-border);
+    background: transparent; cursor: pointer; color: var(--main-font-color); width: 100%;
+    transition: background var(--transition), color var(--transition);
+}
+.btn-fav-cart:hover { background: var(--main-font-color); color: var(--main-bg); }
+
+/* ── МОБИЛЬНЫЕ ── */
+@media (max-width: 768px) {
+    .profile-section { grid-template-columns: 1fr; min-height: unset; }
+    .profile-sidebar { position: static; height: auto; border-right: none; border-bottom: var(--main-border); flex-direction: row; flex-wrap: wrap; overflow-x: auto; }
+    .sidebar-link    { font-size: 12px; padding: 12px var(--main-gap); border-bottom: none; border-right: var(--secondary-border); white-space: nowrap; flex: none; }
+    .sidebar-logout  { font-size: 12px; padding: 12px var(--main-gap); border-top: none; border-left: var(--main-border); margin-top: 0; margin-left: auto; width: auto; }
+    .profile-content { padding: var(--main-margin); }
+    .form-row        { grid-template-columns: 1fr; gap: var(--main-margin); }
+    .favorites-grid  { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 480px) {
+    .favorites-grid { grid-template-columns: 1fr; }
+    .order-header   { flex-direction: column; gap: var(--main-gap); }
+    .payment-card   { flex-wrap: wrap; }
+}

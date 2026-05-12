@@ -1,0 +1,7 @@
+/* ── РЕГИСТРАЦИЯ ──
+   Использует те же .auth-* классы что и style-login.css.
+   Подключай оба файла: style-login.css + style-reg.css
+*/
+
+/* Дополнительные поля формы регистрации (если нужны отличия) */
+.auth-section { scroll-snap-align: start; }
