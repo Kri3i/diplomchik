@@ -31,6 +31,7 @@ html, body {
     grid-template-columns: var(--sidebar-width) 1fr;
     min-height: 100vh;
     border-top: var(--main-border);
+    scroll-snap-align: start;
 }
 
 /* ── САЙДБАР ── */
@@ -243,3 +244,77 @@ html, body {
     .order-header   { flex-direction: column; gap: var(--main-gap); }
     .payment-card   { flex-wrap: wrap; }
 }
+/* ── СЧЁТЧИК В САЙДБАРЕ ── */
+.sidebar-count {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 1px;
+    padding: 1px 6px;
+    border: var(--secondary-border);
+    color: var(--secondary-font-color);
+    margin-left: 6px;
+    vertical-align: middle;
+}
+
+/* ── УВЕДОМЛЕНИЕ ── */
+.profile-notice {
+    font-size: 13px;
+    letter-spacing: 1px;
+    padding: 10px 14px;
+    margin-bottom: var(--secondary-margin);
+    border: var(--main-border);
+}
+.profile-notice-ok {
+    border-color: #2d6a2d;
+    color: #2d6a2d;
+    background: #f0fff0;
+}
+.profile-notice-err {
+    border-color: #8b0000;
+    color: #8b0000;
+    background: #fff5f5;
+}
+
+/* ── ПУСТЫЕ ВКЛАДКИ ── */
+.profile-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--main-margin);
+    padding: var(--main-header-margin) 0;
+}
+.profile-empty-text {
+    font-size: 16px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--secondary-font-color);
+}
+.profile-empty-hint {
+    font-size: 13px;
+    color: var(--akcent-color);
+    letter-spacing: 0.5px;
+}
+
+/* ── ПОДСКАЗКА ── */
+.profile-hint {
+    font-size: 12px;
+    color: var(--akcent-color);
+    letter-spacing: 0.5px;
+    margin-top: var(--main-margin);
+    line-height: 1.6;
+}
+
+/* ── СТАТУСЫ ЗАКАЗОВ ── */
+.order-status {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border: var(--main-border);
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+.status-new     { border-color: #000;     color: #000; }
+.status-process { border-color: #7a5c00;  color: #7a5c00; }
+.status-done    { border-color: #2d6a2d;  color: #2d6a2d; }
+.status-cancel  { border-color: #8b0000;  color: #8b0000; }
