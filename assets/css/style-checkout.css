@@ -109,7 +109,7 @@
 .summary-items { display: flex; flex-direction: column; gap: var(--main-margin); }
 
 .summary-item       { display: flex; align-items: center; gap: var(--main-gap); }
-.summary-item-img   { width: 52px; height: 60px; background: #e8e8e4; border: var(--secondary-border); flex-shrink: 0; }
+.summary-item-img   { width: 52px; height: 60px; background: #e8e8e4; border: var(--secondary-border); flex-shrink: 0; background-size: cover; background-position: center; background-repeat: no-repeat;}
 .summary-item-info  { flex: 1; }
 .summary-item-name  { font-size: 13px; font-weight: bold; letter-spacing: 1px; }
 .summary-item-meta  { font-size: 11px; color: var(--secondary-font-color); margin-top: 3px; letter-spacing: 0.5px; }

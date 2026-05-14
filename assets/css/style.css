@@ -179,11 +179,19 @@ body {
                 display: flex;
                 justify-content: end;
                 align-items: center;
-                gap: var(--main-gap);
+                gap: 30px;
                 
             }
+                .header-profile-nav a {
+                text-decoration: none;
+                color: var(--main-font-color);
+                font-size: var(--header-a);
+                }
+                .header-profile-nav a img {
+                padding-top: 3px;
+                }
             .header-profile-nav a:last-child {
-                margin-right: 20px;
+                margin-right: 30px;
             }
 
 .footer {

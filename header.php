@@ -35,6 +35,7 @@ if (!isset($pageStyles)) $pageStyles = [];
             <div class="header-nav">
                 <a href="/catalog.php">Каталог</a>
                 <a href="/faq.php">FAQ</a>
+                
                 <!-- <a href="#">Значки</a>
                 <a href="#">Кружки</a>
                 <a href="#">Кепки</a>
@@ -46,12 +47,16 @@ if (!isset($pageStyles)) $pageStyles = [];
         <div class="header-blocks">
             <div class="header-profile-nav">
                 <!-- <a href="#"><img src="/assets/res/icons8-поиск.svg" alt=""></a> -->
-                <a href="/cart.php"><img src="/assets/res/image 2.svg" alt=""></a>
+                <a href="/cart.php">
+                    <img src="/assets/res/image 2.svg" alt="">
+                </a>
 
                 <?php if (isAuth()): ?>
-                    <a href="/profile.php"><img src="/assets/res/image 1.svg" alt=""></a>
+                    <a href="/profile.php">
+                        <img src="/assets/res/image 1.svg" alt="">
+                    </a>
                 <?php else: ?>
-                    <a href="/login.php"><img src="/assets/res/image 1.svg" alt=""></a>
+                    <a href="/login.php">Войти</a>
                 <?php endif; ?>
             </div>
         </div>
@@ -62,7 +67,9 @@ if (!isset($pageStyles)) $pageStyles = [];
     </header>
 
     <nav class="mobile-nav" id="mobile-nav">
-        <a href="/catalog.php">Одежда</a>
+        <a href="/catalog.php">Каталог</a>
+        <a href="/cart.php">Корзина</a>
+        <a href="/profile.php">Профиль</a>
         <a href="/faq.php">FAQ</a>
         <!-- <a href="#">Значки</a>
         <a href="#">Кружки</a>

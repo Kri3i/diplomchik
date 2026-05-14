@@ -24,12 +24,14 @@ html, body {
     color: var(--main-font-color);
 }
 
-.main { min-height: 100vh; }
+.main {
+     /* min-height: 100vh; */
+     }
 
 .profile-section {
     display: grid;
     grid-template-columns: var(--sidebar-width) 1fr;
-    min-height: 100vh;
+    /* min-height: 100vh; */
     border-top: var(--main-border);
     scroll-snap-align: start;
 }
