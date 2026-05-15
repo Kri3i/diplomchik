@@ -8,7 +8,7 @@
             <div class="footer-links-block">
                 <p>+7 (962) 048 08 33</p>
                 <a href=""><img src="assets/res/tg.svg" alt=""></a>
-                <a href=""><img src="assets/res/vk.svg" alt=""></a>
+                <a href="https://t.me/madeinomsk_of" target="_blank"><img src="assets/res/vk.svg" alt=""></a>
             </div>
 
         </div>

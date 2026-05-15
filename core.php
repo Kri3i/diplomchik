@@ -18,6 +18,18 @@ try {
     die("Ошибка подключения к базе данных");
 }
 
+function isAuth() {
+    return isset($_SESSION['user_id']);
+}
+
+function getUser() {
+    global $pdo;
+    if (!isAuth()) return null;
+
+    $stmt = $pdo->prepare("SELECT * FROM users WHERE id = ?");
+    $stmt->execute([$_SESSION['user_id']]);
+    return $stmt->fetch();
+}
 
 function redirect($url) {
     header("Location: $url");
@@ -52,15 +64,4 @@ function getProduct($id) {
     return $stmt->fetch();
 }
 
-function isAuth() {
-    return isset($_SESSION['user_id']);
-}
 
-function getUser() {
-    global $pdo;
-    if (!isAuth()) return null;
-
-    $stmt = $pdo->prepare("SELECT * FROM users WHERE id = ?");
-    $stmt->execute([$_SESSION['user_id']]);
-    return $stmt->fetch();
-}

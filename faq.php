@@ -72,7 +72,7 @@ $openSection = $_GET['s'] ?? '';
         </div>
         <div class="faq-contact-card">
           <p class="faq-contact-label">Telegram</p>
-          <a class="faq-contact-val" href="https://t.me/" target="_blank">@madeinomsk</a>
+          <a class="faq-contact-val" href="https://t.me/madeinomsk_of" target="_blank">@madeinomsk</a>
         </div>
         <div class="faq-contact-card">
           <p class="faq-contact-label">ВКонтакте</p>

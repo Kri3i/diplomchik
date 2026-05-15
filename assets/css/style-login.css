@@ -1,6 +1,6 @@
 /* ── ЛОГИН ── */
 
-.main { flex: 1; }
+.main { flex: 1; scroll-snap-align: start; }
 
 .auth-section {
     height: 100vh;

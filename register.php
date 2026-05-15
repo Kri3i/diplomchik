@@ -10,41 +10,32 @@ $error = "";
 
 // Обработка формы
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-
     $first_name = trim($_POST['first_name']);
     $last_name = trim($_POST['last_name']);
     $email = trim($_POST['email']);
     $password = $_POST['password'];
     $confirm = $_POST['confirm'];
-
     if ($password !== $confirm) {
         $error = "Пароли не совпадают";
     } else {
-
         // Проверка email
         $stmt = $pdo->prepare("SELECT id FROM users WHERE email = ?");
         $stmt->execute([$email]);
-
         if ($stmt->fetch()) {
             $error = "Пользователь с таким email уже существует";
         } else {
-
             // Хешируем пароль
             $hash = password_hash($password, PASSWORD_DEFAULT);
-
             // display_name = имя + фамилия
             $display_name = trim($first_name . " " . $last_name);
-
             // Создаём пользователя
             $stmt = $pdo->prepare("
                 INSERT INTO users (first_name, last_name, display_name, email, password_hash, created_at, updated_at)
                 VALUES (?, ?, ?, ?, ?, NOW(), NOW())
             ");
             $stmt->execute([$first_name, $last_name, $display_name, $email, $hash]);
-
             // Авторизация
             $_SESSION['user_id'] = $pdo->lastInsertId();
-
             header("Location: profile.php");
             exit;
         }
